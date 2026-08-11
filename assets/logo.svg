@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <!-- Glowing Hexagon Background -->
+  <path d="M25 5 L45 20 L45 40 L25 55 L5 40 L5 20 Z" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="2"/>
+  
+  <!-- Dynamic Lightning Bolt -->
+  <path d="M30 15 L15 35 L25 35 L20 48 L35 28 L25 28 Z" fill="#22D3EE"/>
+  <path d="M28 15 L13 35 L23 35 L18 48 L33 28 L23 28 Z" fill="#10B981"/>
+  
+  <!-- Text -->
+  <text x="60" y="38" font-family="'Manrope', sans-serif" font-weight="800" font-size="28" fill="#F8FAFC" letter-spacing="-1">EcoWatt</text>
+  
+  <!-- Small spark -->
+  <circle cx="160" cy="20" r="3" fill="#34D399"/>
+</svg>

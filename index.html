@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoWatt | Predict. Analyze. Save.</title>
+  <meta name="description" content="EcoWatt uses intelligent energy analysis to help you predict consumption, understand what's driving it, and make smarter decisions.">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Scroll Animation Canvas (Kept as baseline) -->
+  <div class="scroll-canvas-container">
+    <canvas id="scrollCanvas"></canvas>
+    <div class="canvas-overlay"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-brand">
+        <img src="assets/images/image-removebg-preview.png" alt="EcoWatt Logo" class="brand-logo">
+      </a>
+      
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#about">About</a>
+      </div>
+      
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i data-lucide="sun"></i>
+        </button>
+        <a href="#demo" class="btn btn-primary">Try EcoWatt</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <!-- Cinematic Video Background -->
+    <div class="hero-video-wrapper">
+      <video class="hero-video" autoplay muted loop playsinline poster="assets/images/hero-poster.jpg">
+        <source src="assets/images/ecowatt-video.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-text reveal">
+        <h1><span class="text-gradient">Know Your Energy</span><br>Before Your Bill Does.</h1>
+        <p>EcoWatt uses intelligent energy analysis to help you predict consumption, understand what's driving it, and make smarter decisions.</p>
+        <div class="hero-buttons">
+          <a href="#demo" class="btn btn-primary">Try EcoWatt</a>
+          <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
+        </div>
+      </div>
+      
+      <div class="hero-dashboard reveal float-anim">
+        <div class="dashboard-header">
+          <div>
+            <h3>Energy Score</h3>
+            <p class="text-muted">Live Analysis</p>
+          </div>
+          <div class="dashboard-score">
+            <div class="score-value" id="heroScoreVal">0</div>
+            <div style="font-size: 1.25rem; color: var(--text-muted); display: inline-block;">/ 100</div>
+          </div>
+        </div>
+        
+        <div class="dashboard-stats">
+          <div class="stat-box">
+            <div class="stat-label">Predicted Usage</div>
+            <div class="stat-value text-gradient">395 kWh</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Potential Saving</div>
+            <div class="stat-value" style="color: var(--bright-green);">45 kWh</div>
+          </div>
+        </div>
+        
+        <div class="status-badge">
+          <i data-lucide="trending-up" size="16"></i> Higher than usual
+        </div>
+        
+        <div class="chart-container" style="margin-top: 1.5rem; height: 120px;">
+          <canvas id="heroChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section class="section problems" id="about">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>The Problem Isn't Just <span class="text-gradient">Energy Consumption.</span></h2>
+        <p>It's not knowing what is causing it.</p>
+      </div>
+      
+      <div class="problem-cards">
+        <div class="card reveal card-hover">
+          <div class="card-icon-header">
+            <div class="card-number anim-num">01</div>
+            <div class="card-icon"><i data-lucide="receipt"></i></div>
+          </div>
+          <h3>Unexpected Costs</h3>
+          <p>People often discover high energy consumption only when the electricity bill arrives.</p>
+        </div>
+        <div class="card reveal card-hover" style="transition-delay: 100ms;">
+          <div class="card-icon-header">
+            <div class="card-number anim-num">02</div>
+            <div class="card-icon"><i data-lucide="trash-2"></i></div>
+          </div>
+          <h3>Hidden Waste</h3>
+          <p>Users may not know which appliances or habits are responsible for high consumption.</p>
+        </div>
+        <div class="card reveal card-hover" style="transition-delay: 200ms;">
+          <div class="card-icon-header">
+            <div class="card-number anim-num">03</div>
+            <div class="card-icon"><i data-lucide="help-circle"></i></div>
+          </div>
+          <h3>No Clear Action</h3>
+          <p>Traditional energy data shows what happened, but doesn't always explain what to do next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Audience Section -->
+  <section class="section audience-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>Who Is <span class="text-gradient">EcoWatt For?</span></h2>
+        <p>Built for people and organizations that want to make smarter energy decisions.</p>
+      </div>
+
+      <div class="audience-grid">
+        <div class="audience-card reveal">
+          <i data-lucide="users" class="audience-icon"></i>
+          <h4>For Families</h4>
+          <p>Understand household energy consumption and discover practical ways to reduce unnecessary usage.</p>
+        </div>
+        <div class="audience-card reveal" style="transition-delay: 100ms;">
+          <i data-lucide="home" class="audience-icon"></i>
+          <h4>For Homeowners</h4>
+          <p>Monitor energy patterns and make smarter decisions about appliances and daily habits.</p>
+        </div>
+        <div class="audience-card reveal" style="transition-delay: 200ms;">
+          <i data-lucide="briefcase" class="audience-icon"></i>
+          <h4>For Businesses</h4>
+          <p>Identify energy usage patterns and improve operational efficiency.</p>
+        </div>
+        <div class="audience-card reveal" style="transition-delay: 300ms;">
+          <i data-lucide="building" class="audience-icon"></i>
+          <h4>For Property Management</h4>
+          <p>Understand energy patterns across properties and identify opportunities for better efficiency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Section -->
+  <section class="section solution" id="features">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>Meet <span class="text-gradient">EcoWatt</span></h2>
+        <p>EcoWatt turns energy data into simple, actionable insights.</p>
+      </div>
+      
+      <div class="flow-container reveal">
+        <div class="flow-step">
+          <div class="flow-icon"><i data-lucide="database"></i></div>
+          <span>DATA</span>
+        </div>
+        <div class="flow-connector"></div>
+        <div class="flow-step">
+          <div class="flow-icon"><i data-lucide="cpu"></i></div>
+          <span>AI ANALYSIS</span>
+        </div>
+        <div class="flow-connector"></div>
+        <div class="flow-step">
+          <div class="flow-icon"><i data-lucide="line-chart"></i></div>
+          <span>PREDICTION</span>
+        </div>
+        <div class="flow-connector"></div>
+        <div class="flow-step">
+          <div class="flow-icon"><i data-lucide="message-square"></i></div>
+          <span>EXPLANATION</span>
+        </div>
+        <div class="flow-connector"></div>
+        <div class="flow-step">
+          <div class="flow-icon"><i data-lucide="zap"></i></div>
+          <span>ACTION</span>
+        </div>
+        <div class="flow-connector"></div>
+        <div class="flow-step">
+          <div class="flow-icon flow-icon-highlight"><i data-lucide="piggy-bank"></i></div>
+          <span class="text-gradient">SAVING</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>How It <span class="text-gradient">Works</span></h2>
+      </div>
+      
+      <div class="timeline-container">
+        <div class="timeline-line"></div>
+        
+        <div class="timeline-item reveal">
+          <div class="timeline-number">01</div>
+          <div class="timeline-content">
+            <h3>Add Your Data</h3>
+            <p>Enter basic information about your household and energy usage.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item reveal">
+          <div class="timeline-number">02</div>
+          <div class="timeline-content">
+            <h3>Get a Prediction</h3>
+            <p>EcoWatt estimates your future energy consumption.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item reveal">
+          <div class="timeline-number">03</div>
+          <div class="timeline-content">
+            <h3>Understand Your Usage</h3>
+            <p>See what's driving your consumption.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item reveal">
+          <div class="timeline-number">04</div>
+          <div class="timeline-content">
+            <h3>Take Action</h3>
+            <p>Get recommendations and test different scenarios.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Demo Section -->
+  <section class="section demo-section" id="demo">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>Try <span class="text-gradient">EcoWatt</span></h2>
+        <p>Enter a few details and see how your energy prediction changes.</p>
+      </div>
+      
+      <div class="demo-grid">
+        <!-- Input Form -->
+        <div class="demo-form reveal">
+          <div class="form-group">
+            <div class="form-label">
+              <span>Household Size</span>
+              <span class="form-value" id="valHousehold">4 people</span>
+            </div>
+            <input type="range" class="range-slider" id="inpHousehold" min="1" max="10" value="4">
+          </div>
+          
+          <div class="form-group">
+            <div class="form-label">
+              <span>AC Usage</span>
+              <span class="form-value" id="valAC">9 hours/day</span>
+            </div>
+            <input type="range" class="range-slider" id="inpAC" min="0" max="24" value="9">
+          </div>
+          
+          <div class="form-group">
+            <div class="form-label">
+              <span>Temperature</span>
+              <span class="form-value" id="valTemp">36°C</span>
+            </div>
+            <input type="range" class="range-slider" id="inpTemp" min="15" max="45" value="36">
+          </div>
+          
+          <div class="form-group">
+            <div class="form-label">
+              <span>Previous Monthly Consumption (kWh)</span>
+            </div>
+            <input type="number" class="number-input" id="inpPrevious" value="340">
+          </div>
+          
+          <div class="form-group">
+            <div class="form-label">
+              <span>Main Appliances</span>
+            </div>
+            <div class="appliances-grid" id="appliancesList">
+              <div class="appliance-card active" data-type="ac">
+                <i data-lucide="wind" class="appliance-icon"></i>
+                <div>AC</div>
+              </div>
+              <div class="appliance-card active" data-type="refrigerator">
+                <i data-lucide="snowflake" class="appliance-icon"></i>
+                <div>Refrigerator</div>
+              </div>
+              <div class="appliance-card active" data-type="tv">
+                <i data-lucide="tv" class="appliance-icon"></i>
+                <div>TV</div>
+              </div>
+              <div class="appliance-card" data-type="computer">
+                <i data-lucide="monitor" class="appliance-icon"></i>
+                <div>Computer</div>
+              </div>
+              <div class="appliance-card" data-type="washing">
+                <i data-lucide="droplets" class="appliance-icon"></i>
+                <div>Washing Machine</div>
+              </div>
+              <div class="appliance-card active" data-type="lighting">
+                <i data-lucide="lightbulb" class="appliance-icon"></i>
+                <div>Lighting</div>
+              </div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary btn-predict" id="btnPredict">
+            <i data-lucide="zap"></i> Predict My Consumption
+          </button>
+        </div>
+        
+        <!-- Result -->
+        <div class="demo-result-container reveal" style="transition-delay: 200ms;">
+          <div class="demo-result" id="demoResult">
+            <div class="result-main">
+              <h3>Your Prediction</h3>
+              <div class="result-number" id="resTotal">395 <span style="font-size: 1.5rem; color: var(--text-muted);">kWh / month</span></div>
+              <div class="status-badge" id="resStatus">
+                <i data-lucide="alert-triangle" size="16"></i> Higher than usual
+              </div>
+            </div>
+            
+            <div class="result-details">
+              <div class="detail-item">
+                <p>Main Factor</p>
+                <p class="text-gradient" id="resFactor">High AC Usage</p>
+              </div>
+              <div class="detail-item">
+                <p>Potential Saving</p>
+                <p style="color: var(--bright-green);" id="resSaving">45 kWh/month</p>
+              </div>
+            </div>
+            
+            <div class="ai-insight">
+              <div class="ai-icon"><i data-lucide="sparkles"></i></div>
+              <div>
+                <strong style="display:block; margin-bottom: 0.25rem;">EcoWatt Insight</strong>
+                <p id="resInsight">Your AC usage is currently the biggest factor affecting your estimated consumption.</p>
+              </div>
+            </div>
+            
+            <a href="#what-if" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">Try What-If Simulator <i data-lucide="arrow-down"></i></a>
+            
+            <p class="disclaimer">Prototype estimate — not an actual electricity bill prediction.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Charts & Insights -->
+      <div class="dashboard-insights">
+        <div class="insight-card reveal">
+          <h3>Energy Trend</h3>
+          <div class="chart-container" style="height: 250px;">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+        <div class="insight-card reveal" style="transition-delay: 100ms;">
+          <h3>Energy Breakdown</h3>
+          <div class="donut-container">
+            <canvas id="breakdownChart"></canvas>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Smart Recommendations Section -->
+  <section class="section" id="recommendations" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>What Can You <span class="text-gradient">Change?</span></h2>
+      </div>
+      
+      <div class="recommendations-grid" id="recommendationsContainer">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- What-If Simulator Section -->
+  <section class="section what-if-section" id="what-if">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>What If You Changed <span class="text-gradient">One Thing?</span></h2>
+        <p>See how a small change could affect your predicted consumption.</p>
+      </div>
+      
+      <div class="simulation-grid reveal">
+        <div class="simulator-controls">
+          <div class="form-group">
+            <div class="form-label">
+              <span>AC Usage</span>
+              <span class="form-value" id="simACVal">9 hours/day</span>
+            </div>
+            <input type="range" class="range-slider" id="simAC" min="0" max="24" value="9">
+          </div>
+          
+          <!-- Visual Comparison Bar -->
+          <div class="visual-comparison">
+            <div class="bar-container">
+              <div class="bar-label">Current (<span id="barCurrentVal">395</span> kWh)</div>
+              <div class="bar-bg"><div class="bar-fill" id="barCurrentFill" style="width: 100%;"></div></div>
+            </div>
+            <div class="bar-container" style="margin-top: 1.5rem;">
+              <div class="bar-label">After Change (<span id="barAfterVal">395</span> kWh)</div>
+              <div class="bar-bg"><div class="bar-fill after-fill" id="barAfterFill" style="width: 100%;"></div></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="simulator-box">
+          <div class="compare-results">
+            <div class="compare-item">
+              <div class="compare-label">Before</div>
+              <div class="compare-value" id="simBefore">395</div>
+            </div>
+            <div class="compare-arrow">
+              <i data-lucide="arrow-right" size="32"></i>
+            </div>
+            <div class="compare-item">
+              <div class="compare-label">After</div>
+              <div class="compare-value after" id="simAfter">395</div>
+            </div>
+          </div>
+          
+          <div class="potential-saving">
+            <p>Potential Saving</p>
+            <div class="saving-value" id="simDiff">0 kWh</div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%; margin-top: 2rem;" id="btnStartGoal">Create Saving Goal</button>
+        </div>
+      </div>
+      
+      <div class="alerts-container reveal" style="margin-top: 4rem;" id="alertsContainer">
+        <!-- Injected via JS -->
+      </div>
+      
+      <div class="saving-goal reveal" style="margin-top: 6rem;">
+        <div class="score-circle" id="scoreCircle">
+          <div class="score-inner">
+            <h2 id="goalScore">76</h2>
+            <p class="text-muted">/ 100</p>
+          </div>
+        </div>
+        <h3 id="goalLabel">Good</h3>
+        <p class="text-muted" style="max-width: 500px; margin: 1rem auto;">Your current energy pattern is relatively efficient, but there is still room to improve.</p>
+        
+        <div style="max-width: 400px; margin: 2rem auto;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 600;">
+            <span>Target: 15%</span>
+            <span class="text-gradient">Progress: 9%</span>
+          </div>
+          <div class="progress-container">
+            <div class="progress-bar" id="savingProgressBar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile App Preview -->
+  <section class="section app-preview">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>Your Energy, <span class="text-gradient">In Your Pocket.</span></h2>
+      </div>
+      
+      <div class="phones-container reveal">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-screen-header">
+              <div style="font-weight: 700;">Home</div>
+              <i data-lucide="bell" size="20"></i>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+              <div style="font-size: 3rem; font-weight: 800; color: var(--emerald);">76</div>
+              <p class="text-muted" style="font-size: 0.875rem;">Energy Score</p>
+            </div>
+            <div style="background: var(--bg-tertiary); padding: 1.5rem; border-radius: 1rem; margin-top: 2rem; border: 1px solid var(--border-color);">
+              <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 0.5rem;">Predicted Usage</p>
+              <div style="font-size: 2rem; font-weight: 700;">395 kWh</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-screen-header">
+              <div style="font-weight: 700;">Analysis</div>
+              <i data-lucide="pie-chart" size="20"></i>
+            </div>
+            <div style="margin-top: 2rem;">
+              <div style="width: 150px; height: 150px; border-radius: 50%; border: 15px solid var(--border-color); border-top-color: var(--emerald); border-right-color: var(--bright-green); margin: 0 auto;"></div>
+            </div>
+            <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;"><div style="width: 12px; height: 12px; border-radius: 50%; background: var(--emerald);"></div> AC</div>
+                <div style="font-weight: 700;">46%</div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;"><div style="width: 12px; height: 12px; border-radius: 50%; background: var(--bright-green);"></div> Refrigerator</div>
+                <div style="font-weight: 700;">14%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-screen-header">
+              <div style="font-weight: 700;">What-If</div>
+              <i data-lucide="sliders" size="20"></i>
+            </div>
+            <div style="margin-top: 2rem; background: var(--bg-tertiary); padding: 1.5rem; border-radius: 1rem; text-align: center; border: 1px solid var(--border-color);">
+              <p class="text-muted" style="font-size: 0.875rem;">Potential Difference</p>
+              <div style="font-size: 2rem; font-weight: 800; color: var(--emerald); margin-top: 0.5rem;">-45 kWh</div>
+            </div>
+            <div style="margin-top: 2rem;">
+              <p style="font-weight: 600; margin-bottom: 1rem;">AC Usage</p>
+              <div style="height: 6px; background: var(--border-color); border-radius: 3px; position: relative;">
+                <div style="position: absolute; left: 0; top: 0; height: 100%; width: 70%; background: var(--emerald); border-radius: 3px;"></div>
+                <div style="position: absolute; left: 70%; top: 50%; transform: translate(-50%, -50%); width: 16px; height: 16px; background: var(--emerald); border-radius: 50%; border: 2px solid var(--bg-main);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center reveal" style="margin-top: 4rem;">
+        <a href="#demo" class="btn btn-primary">Explore the App</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitive Differentiation Section -->
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>Monitoring Is <span class="text-gradient">Only the Beginning.</span></h2>
+      </div>
+      
+      <div class="comparison-grid reveal">
+        <div class="comp-card comp-traditional">
+          <h3>Traditional Energy Tools</h3>
+          <div class="comp-flow">
+            <div class="comp-step"><i data-lucide="activity"></i> Monitor</div>
+            <div class="comp-step"><i data-lucide="arrow-down"></i></div>
+            <div class="comp-step"><i data-lucide="file-text"></i> Report</div>
+            <div class="comp-step"><i data-lucide="arrow-down"></i></div>
+            <div class="comp-step" style="color: var(--text-muted);"><i data-lucide="help-circle"></i> User decides what to do</div>
+          </div>
+        </div>
+        
+        <div class="comp-card comp-ecowatt">
+          <h3>EcoWatt</h3>
+          <div class="comp-flow">
+            <div class="comp-step"><i data-lucide="activity"></i> Monitor</div>
+            <div class="comp-step"><i data-lucide="arrow-down"></i></div>
+            <div class="comp-step"><i data-lucide="line-chart"></i> Predict</div>
+            <div class="comp-step"><i data-lucide="arrow-down"></i></div>
+            <div class="comp-step"><i data-lucide="message-square"></i> Explain</div>
+            <div class="comp-step"><i data-lucide="arrow-down"></i></div>
+            <div class="comp-step"><i data-lucide="sliders"></i> Simulate</div>
+            <div class="comp-step"><i data-lucide="arrow-down"></i></div>
+            <div class="comp-step"><i data-lucide="thumbs-up"></i> Recommend</div>
+            <div class="comp-step"><i data-lucide="arrow-down"></i></div>
+            <div class="comp-step text-gradient"><i data-lucide="piggy-bank"></i> Save</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center reveal" style="margin-top: 3rem;">
+        <h3 class="text-gradient">Prediction + Explanation + Simulation + Action</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add Competitor Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>What Makes <span class="text-gradient">EcoWatt Different?</span></h2>
+      </div>
+      
+      <div class="competitor-table-container reveal">
+        <table class="competitor-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Traditional Monitoring</th>
+              <th class="highlight-col">EcoWatt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monitor Usage</td>
+              <td><i data-lucide="check" class="check-icon"></i></td>
+              <td class="highlight-col"><i data-lucide="check" class="check-icon"></i></td>
+            </tr>
+            <tr>
+              <td>View History</td>
+              <td><i data-lucide="check" class="check-icon"></i></td>
+              <td class="highlight-col"><i data-lucide="check" class="check-icon"></i></td>
+            </tr>
+            <tr>
+              <td>Predict Consumption</td>
+              <td class="text-muted">Limited</td>
+              <td class="highlight-col"><i data-lucide="check" class="check-icon"></i></td>
+            </tr>
+            <tr>
+              <td>Explain Main Factors</td>
+              <td class="text-muted">Limited</td>
+              <td class="highlight-col"><i data-lucide="check" class="check-icon"></i></td>
+            </tr>
+            <tr>
+              <td>What-If Simulation</td>
+              <td class="text-muted">—</td>
+              <td class="highlight-col"><i data-lucide="check" class="check-icon"></i></td>
+            </tr>
+            <tr>
+              <td>Personalized Recommendations</td>
+              <td class="text-muted">Limited</td>
+              <td class="highlight-col"><i data-lucide="check" class="check-icon"></i></td>
+            </tr>
+            <tr>
+              <td>Saving Goals</td>
+              <td class="text-muted">—</td>
+              <td class="highlight-col"><i data-lucide="check" class="check-icon"></i></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketing Section -->
+  <section class="marketing">
+    <div class="container">
+      <div class="reveal">
+        <h2>What's Your <span class="text-gradient">Energy Score?</span></h2>
+        <h3 style="color: var(--electric-cyan); margin-top: 1rem;">#KnowYourWatt</h3>
+      </div>
+      
+      <div class="social-card reveal">
+        <p style="color: var(--soft-gray); margin-bottom: 1rem;">My EcoWatt Score</p>
+        <div style="font-size: 5rem; font-weight: 800; color: var(--emerald); line-height: 1; margin-bottom: 2rem;" id="marketingScoreVal">67 <span style="font-size: 2rem; color: var(--soft-gray);">/ 100</span></div>
+        <div style="display: flex; justify-content: center; gap: 1rem;">
+          <button class="btn btn-primary" id="btnShareScore">
+            <i data-lucide="share-2"></i> Share Score
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>Small Changes. <span class="text-gradient">Bigger Impact.</span></h2>
+      </div>
+      
+      <div class="impact-cards">
+        <div class="icon-card reveal">
+          <i data-lucide="users"></i>
+          <h3>For People</h3>
+          <p class="text-muted" style="margin-top: 1rem;">Potentially lower energy costs and smarter household energy management.</p>
+        </div>
+        <div class="icon-card reveal" style="transition-delay: 100ms;">
+          <i data-lucide="building"></i>
+          <h3>For Businesses</h3>
+          <p class="text-muted" style="margin-top: 1rem;">Better energy efficiency and improved awareness of operational energy usage.</p>
+        </div>
+        <div class="icon-card reveal" style="transition-delay: 200ms;">
+          <i data-lucide="globe"></i>
+          <h3>For the Environment</h3>
+          <p class="text-muted" style="margin-top: 1rem;">Helping users reduce unnecessary energy waste and make more efficient energy choices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>Meet the <span class="text-gradient">Team</span></h2>
+        <p>Built by students with a passion for technology and problem solving.</p>
+      </div>
+      
+      <div class="team-cards">
+        <div class="team-card reveal">
+          <div class="team-avatar">
+            <i data-lucide="user" size="32"></i>
+          </div>
+          <h3>Adel</h3>
+          <p class="text-gradient">Product & Design</p>
+        </div>
+        <div class="team-card reveal" style="transition-delay: 100ms;">
+          <div class="team-avatar">
+            <i data-lucide="user" size="32"></i>
+          </div>
+          <h3>Mahmoud</h3>
+          <p class="text-gradient">Research & Development</p>
+        </div>
+        <div class="team-card reveal" style="transition-delay: 200ms;">
+          <div class="team-avatar">
+            <i data-lucide="user" size="32"></i>
+          </div>
+          <h3>Basel</h3>
+          <p class="text-gradient">Presentation & Marketing</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>Your Data. <span class="text-gradient">Your Control.</span></h2>
+        <p>Designed with privacy in mind.</p>
+      </div>
+      
+      <div class="privacy-cards">
+        <div class="icon-card reveal">
+          <i data-lucide="lock"></i>
+          <h4>Secure Data</h4>
+        </div>
+        <div class="icon-card reveal" style="transition-delay: 100ms;">
+          <i data-lucide="user-check"></i>
+          <h4>User Control</h4>
+        </div>
+        <div class="icon-card reveal" style="transition-delay: 200ms;">
+          <i data-lucide="shield"></i>
+          <h4>Responsible Use</h4>
+        </div>
+        <div class="icon-card reveal" style="transition-delay: 300ms;">
+          <i data-lucide="bar-chart"></i>
+          <h4>Transparent Insights</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology Section -->
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <h2>Built With <span class="text-gradient">Simple, Powerful Technology</span></h2>
+      </div>
+      
+      <div class="tech-stack reveal">
+        <div class="tech-item"><i data-lucide="code" style="color: #E34F26;"></i> HTML5 (Structure)</div>
+        <div class="tech-item"><i data-lucide="file-code" style="color: #1572B6;"></i> CSS3 (Design)</div>
+        <div class="tech-item"><i data-lucide="file-json" style="color: #F7DF1E;"></i> JavaScript (Interactions)</div>
+        <div class="tech-item"><i data-lucide="pie-chart" style="color: #FF6384;"></i> Chart.js (Data Visualization)</div>
+        <div class="tech-item"><i data-lucide="pen-tool" style="color: var(--emerald);"></i> Lucide Icons (Interface Icons)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="cta-energy-lines"></div>
+    <div class="container reveal">
+      <h2 style="font-size: 3.5rem; margin-bottom: 1.5rem;">Ready to Understand <br>Your Energy?</h2>
+      <p style="font-size: 1.25rem; color: var(--soft-gray); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">Discover your energy pattern and see what you could change.</p>
+      <div class="hero-buttons" style="justify-content: center;">
+        <a href="#demo" class="btn btn-primary" style="font-size: 1.25rem; padding: 1rem 2.5rem;">Try EcoWatt</a>
+        <a href="#features" class="btn btn-secondary" style="border-color: rgba(255,255,255,0.2); color: white;">Explore Features</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <a href="#" class="nav-brand" style="margin-bottom: 0.5rem;">
+            <img src="assets/images/image-removebg-preview.png" alt="EcoWatt Logo" class="brand-logo" style="height: 55px;">
+          </a>
+          <p class="text-muted">Predict. Analyze. Save.</p>
+        </div>
+        
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#features">Features</a>
+          <a href="#demo">Demo</a>
+          <a href="#about">About</a>
+          <a href="#">Privacy</a>
+        </div>
+        
+        <div class="social-links">
+          <a href="#"><i data-lucide="twitter" size="20"></i></a>
+          <a href="#"><i data-lucide="linkedin" size="20"></i></a>
+          <a href="#"><i data-lucide="github" size="20"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 EcoWatt. Prototype Demo.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- App JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
